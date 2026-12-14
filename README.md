@@ -63,14 +63,13 @@ python examples/example_cascade.py --quick --skip-bbb --mode 1.5d --standalone e
 
 ## Citing
 
-If you use pyelmag, please cite the ELMAG papers:
+pyelmag is a wrapper around ELMAG. If you use it in a publication, **please cite the ELMAG papers**:
 
-* M. Kachelrieß, S. Ostapchenko, R. Tomàs, Comput. Phys. Commun. 183 (2012) 1036, [arXiv:1106.5508](https://arxiv.org/abs/1106.5508)
-* M. Blytt, M. Kachelrieß, S. Ostapchenko, Comput. Phys. Commun. 252 (2020) 107163, [arXiv:1909.09210](https://arxiv.org/abs/1909.09210)
+* M. Kachelrieß, S. Ostapchenko, R. Tomàs, *ELMAG: A Monte Carlo simulation of electromagnetic cascades on the extragalactic background light and in magnetic fields*, Comput. Phys. Commun. 183 (2012) 1036, [arXiv:1106.5508](https://arxiv.org/abs/1106.5508)
+* M. Blytt, M. Kachelrieß, S. Ostapchenko, *ELMAG 3.01: A three-dimensional Monte Carlo simulation of electromagnetic cascades on the extragalactic background light and in magnetic fields*, Comput. Phys. Commun. 252 (2020) 107163, [arXiv:1909.09210](https://arxiv.org/abs/1909.09210)
+
+GitHub's "Cite this repository" button gives these from [CITATION.cff](CITATION.cff).
 
 ## License
 
-pyelmag contains code under two licenses, see [NOTICE](NOTICE):
-
-* the Python package, build files, examples and docs: [BSD-3-Clause](LICENSE);
-* the Fortran sources in `src/` and the data tables, adapted from ELMAG 3.03: [CC BY-NC 3.0](LICENSE-ELMAG), as published with ELMAG 3.01. **Non-commercial use only.**
+[BSD 3-Clause](LICENSE). The Fortran sources in `src/` and the data tables are adapted from ELMAG 3.03 and are distributed under this license with the agreement of the ELMAG authors, see [NOTICE](NOTICE).

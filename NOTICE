@@ -1,24 +1,21 @@
 pyelmag includes code and data adapted from ELMAG 3.03
 (https://elmag.sourceforge.net/), by M. Kachelriess, S. Ostapchenko,
-R. Tomas and M. Blytt, distributed under CC BY-NC 3.0 (see LICENSE-ELMAG).
+R. Tomas and M. Blytt. With the agreement of the ELMAG authors, these files
+are distributed under the BSD 3-Clause License (see LICENSE).
 
-Adapted from ELMAG 3.03 (CC BY-NC 3.0):
-  src/modules_f2py.f90   <- modules303.f90
-  src/init_f2py.f90      <- init303.f90
-  src/elmag_f2py.f90     <- elmag303.f90
-  src/aux_f2py.f90       <- aux303.f90
-  src/bturb_f2py.f90     <- bturb303.f90
-  src/plasma_f2py.f90    <- plasma303.f90
-  src/pyelmag_interface.f90 <- user303.f90 and the input reader of
-                               init303.f90 (rewritten as the f2py interface,
-                               keeps initial_particle, register, psf_spread...)
-  pyelmag/data/tables/*  <- Tables/ (EBL and cosmology tables)
+Adapted from ELMAG 3.03:
+  src/modules_f2py.f90      <- modules303.f90
+  src/init_f2py.f90         <- init303.f90
+  src/elmag_f2py.f90        <- elmag303.f90
+  src/aux_f2py.f90          <- aux303.f90
+  src/bturb_f2py.f90        <- bturb303.f90
+  src/plasma_f2py.f90       <- plasma303.f90
+  src/pyelmag_interface.f90 <- user303.f90 and the input reader of init303.f90
+  pyelmag/data/tables/*     <- Tables/ (EBL and cosmology tables)
+  elmag303/                 the unchanged ELMAG 3.03 sources (repository only)
 
 Changes: f2py-compatible module variables in place of input files and
 PARAMETERs, bug fixes listed in docs/06_known_issues.md, event-list output.
-
-Written for pyelmag (BSD-3-Clause, see LICENSE):
-  pyelmag/*.py, docs/, examples/, build files.
 
 If you use pyelmag in a publication, please cite the ELMAG papers:
   M. Kachelriess, S. Ostapchenko, R. Tomas, Comput. Phys. Commun. 183 (2012)

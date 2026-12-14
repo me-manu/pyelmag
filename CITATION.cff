@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "pyelmag is a Python interface to ELMAG. If you use it, please cite the ELMAG papers below."
+title: pyelmag
+type: software
+authors:
+  - family-names: Meyer
+    given-names: Manuel
+license: BSD-3-Clause
+repository-code: "https://github.com/me-manu/pyelmag"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Blytt
+      given-names: Marius
+    - family-names: Kachelrieß
+      given-names: Michael
+    - family-names: Ostapchenko
+      given-names: Sergey
+  title: "ELMAG 3.01: A three-dimensional Monte Carlo simulation of electromagnetic cascades on the extragalactic background light and in magnetic fields"
+  journal: Computer Physics Communications
+  volume: 252
+  start: 107163
+  year: 2020
+  doi: 10.1016/j.cpc.2020.107163
+references:
+  - type: article
+    authors:
+      - family-names: Kachelrieß
+        given-names: Michael
+      - family-names: Ostapchenko
+        given-names: Sergey
+      - family-names: Tomàs
+        given-names: Ricard
+    title: "ELMAG: A Monte Carlo simulation of electromagnetic cascades on the extragalactic background light and in magnetic fields"
+    journal: Computer Physics Communications
+    volume: 183
+    start: 1036
+    year: 2012
+    doi: 10.1016/j.cpc.2011.12.025

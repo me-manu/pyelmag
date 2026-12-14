@@ -1,11 +1,10 @@
 BSD 3-Clause License
 
-Copyright (c) 2026, Manuel Meyer
+Copyright (c) 2026, Manuel Meyer (pyelmag)
+Copyright (c) M. Kachelriess, S. Ostapchenko, R. Tomas, M. Blytt (ELMAG)
 
-This license covers the Python package pyelmag (pyelmag/*.py), the build
-files, the examples and the documentation in docs/. It does NOT cover the ELMAG-derived Fortran sources
-and data tables listed in NOTICE, which are distributed under the terms in
-LICENSE-ELMAG.
+pyelmag includes code and data adapted from ELMAG 3.03 (see NOTICE), which
+the ELMAG authors agreed to distribute under this license.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:

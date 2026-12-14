@@ -8,8 +8,8 @@ dynamic = ["version"]
 description = "Python interface to ELMAG 3.03, a Monte Carlo code for electromagnetic cascades in the intergalactic medium"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "BSD-3-Clause AND CC-BY-NC-3.0"
-license-files = ["LICENSE", "LICENSE-ELMAG", "NOTICE"]
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Manuel Meyer" }]
 keywords = ["gamma rays", "electromagnetic cascades", "EBL", "IGMF", "astroparticle physics", "Monte Carlo"]
 classifiers = [
