@@ -12,3 +12,5 @@ elmag_error.log
 .ipynb_checkpoints/
 elmag303/a.out
 elmag303/Output/*.dat
+docs/_build/
+docs/generated/
