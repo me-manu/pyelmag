@@ -5,7 +5,9 @@ type: software
 authors:
   - family-names: Meyer
     given-names: Manuel
-license: BSD-3-Clause
+license:
+  - BSD-3-Clause
+  - CC-BY-NC-3.0
 repository-code: "https://github.com/me-manu/pyelmag"
 preferred-citation:
   type: article

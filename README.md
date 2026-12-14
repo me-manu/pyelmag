@@ -72,4 +72,7 @@ GitHub's "Cite this repository" button gives these from [CITATION.cff](CITATION.
 
 ## License
 
-[BSD 3-Clause](LICENSE). The Fortran sources in `src/` and the data tables are adapted from ELMAG 3.03 and are distributed under this license with the agreement of the ELMAG authors, see [NOTICE](NOTICE).
+pyelmag contains code under two licenses, see [NOTICE](NOTICE):
+
+* the Python package, build files, examples and docs: [BSD-3-Clause](LICENSE);
+* the Fortran sources in `src/`, the original sources in `elmag303/` and the data tables, adapted from ELMAG 3.03: [CC BY-NC 3.0](LICENSE-ELMAG), as published with ELMAG 3.01 and with the agreement of the ELMAG authors. **Non-commercial use only.**

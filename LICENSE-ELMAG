@@ -1,0 +1,19 @@
+ELMAG-derived files: Creative Commons Attribution-NonCommercial 3.0 Unported
+(CC BY-NC 3.0)
+
+ELMAG (https://elmag.sourceforge.net/) is written by M. Kachelriess,
+S. Ostapchenko, R. Tomas and M. Blytt. ELMAG 3.01 is published with
+"Licensing provisions: CC by NC 3.0" in its program summary:
+
+  M. Blytt, M. Kachelriess, S. Ostapchenko,
+  Comput. Phys. Commun. 252 (2020) 107163, arXiv:1909.09210
+
+The files listed in NOTICE are adapted from ELMAG 3.03 and are distributed
+under the same license, with the agreement of the ELMAG authors. Under this license you may share and adapt them for
+NON-COMMERCIAL purposes, provided you give appropriate credit to the ELMAG
+authors, link to the license and indicate if changes were made.
+
+Full legal code: https://creativecommons.org/licenses/by-nc/3.0/legalcode
+
+The changes made to the original ELMAG 3.03 sources are listed in
+docs/06_known_issues.md and in the file headers.
