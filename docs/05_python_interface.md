@@ -28,7 +28,7 @@ Contents:
 
 ## Requirements and installation
 
-**From PyPI (recommended).** Pre-built wheels exist for Linux (x86_64, aarch64) and macOS (arm64, x86_64), Python 3.10–3.13. No compiler is needed:
+**From PyPI (recommended).** Pre-built wheels exist for Linux (x86_64, aarch64) and macOS on Apple silicon (arm64, macOS ≥ 15), Python 3.10–3.14. No compiler is needed:
 
 ```bash
 pip install pyelmag            # core: numpy, tqdm
@@ -36,7 +36,7 @@ pip install "pyelmag[all]"     # plus astropy (FITS, sky maps), ebltable, pyyaml
 python -c "import pyelmag; print(pyelmag.__version__)"
 ```
 
-**From source** (other platforms, or a development checkout). You need a Fortran compiler (gfortran). The build itself uses [meson-python](https://meson-python.readthedocs.io/), which pip installs automatically:
+**From source** (other platforms, e.g. Intel Macs or macOS < 15, or a development checkout). You need a Fortran compiler (gfortran). The build itself uses [meson-python](https://meson-python.readthedocs.io/), which pip installs automatically:
 
 ```bash
 conda create -n elmag -c conda-forge python=3.12 gfortran pip   # or: apt install gfortran

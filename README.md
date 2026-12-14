@@ -16,7 +16,7 @@ pip install pyelmag            # core (numpy, tqdm)
 pip install "pyelmag[all]"     # plus astropy, ebltable, pyyaml, matplotlib
 ```
 
-Wheels are available for Linux and macOS. On other platforms pip builds from source, which needs a Fortran compiler (gfortran), see [installation](docs/05_python_interface.md#requirements-and-installation).
+Wheels are available for Linux (x86_64, aarch64) and macOS on Apple silicon (macOS ≥ 15). On other platforms pip builds from source, which needs a Fortran compiler (gfortran), see [installation](docs/05_python_interface.md#requirements-and-installation).
 
 ## Quick start
 
