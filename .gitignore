@@ -1,0 +1,14 @@
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.so
+*.mod
+*.pyf
+.mesonpy-*/
+wheelhouse/
+elmag_error.log
+*.fits
+.ipynb_checkpoints/
+elmag303/a.out
+elmag303/Output/*.dat

@@ -1,0 +1,5 @@
+# original ELMAG distribution: kept in the repository for the standalone
+# comparison, but not shipped in the sdist/wheels
+elmag303/ export-ignore
+.github/ export-ignore
+README_RELEASE.md export-ignore

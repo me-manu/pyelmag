@@ -1,0 +1,55 @@
+[build-system]
+build-backend = "mesonpy"
+requires = ["meson-python>=0.15", "meson>=1.1", "ninja", "numpy>=2.0"]
+
+[project]
+name = "pyelmag"
+dynamic = ["version"]
+description = "Python interface to ELMAG 3.03, a Monte Carlo code for electromagnetic cascades in the intergalactic medium"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-3-Clause AND CC-BY-NC-3.0"
+license-files = ["LICENSE", "LICENSE-ELMAG", "NOTICE"]
+authors = [{ name = "Manuel Meyer" }]
+keywords = ["gamma rays", "electromagnetic cascades", "EBL", "IGMF", "astroparticle physics", "Monte Carlo"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Fortran",
+  "Topic :: Scientific/Engineering :: Astronomy",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+]
+dependencies = ["numpy>=1.26", "tqdm"]
+
+[project.optional-dependencies]
+fits = ["astropy"]
+ebl = ["ebltable"]
+yaml = ["pyyaml"]
+plot = ["matplotlib", "astropy"]
+all = ["astropy", "ebltable", "pyyaml", "matplotlib"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/me-manu/pyelmag"
+Documentation = "https://github.com/me-manu/pyelmag/tree/main/docs"
+Issues = "https://github.com/me-manu/pyelmag/issues"
+"ELMAG upstream" = "https://elmag.sourceforge.net/"
+
+[tool.cibuildwheel]
+build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+skip = "*-musllinux_*"
+test-requires = ["pytest"]
+test-command = "pytest {project}/tests -q"
+# Linux: the manylinux_2_28 images ship gfortran. macOS: gfortran comes from
+# Homebrew (see .github/workflows/wheels.yml); delocate bundles libgfortran.
+[tool.cibuildwheel.macos]
+before-all = "brew list gcc >/dev/null 2>&1 || brew install gcc"
+environment = { FC = "gfortran" }
+
+[tool.meson-python.args]
+# -O2 as in the validated build_elmagcore.sh builds (meson-python's default is -O3)
+setup = ["-Doptimization=2"]

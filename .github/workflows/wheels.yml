@@ -1,0 +1,91 @@
+name: Wheels and release
+
+# - every run builds the sdist and wheels for Linux and macOS
+# - "Run workflow" (manual) with target=testpypi uploads to TestPyPI
+# - publishing a GitHub release uploads to PyPI
+# Uploads use PyPI trusted publishing (no API tokens): see README_RELEASE.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Upload to (none / testpypi)"
+        default: none
+        type: choice
+        options: [none, testpypi]
+  release:
+    types: [published]
+  pull_request:
+    paths:
+      - "meson.build"
+      - "pyproject.toml"
+      - ".github/workflows/wheels.yml"
+
+jobs:
+  wheels:
+    name: Wheels ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest        # manylinux x86_64
+          - os: ubuntu-24.04-arm     # manylinux aarch64
+          - os: macos-14             # arm64
+            macos_target: "14.0"
+          - os: macos-15-intel       # x86_64
+            macos_target: "15.0"
+    steps:
+      - uses: actions/checkout@v4
+      - name: macOS deployment target (= runner version, matches Homebrew's libgfortran)
+        if: runner.os == 'macOS'
+        run: echo "MACOSX_DEPLOYMENT_TARGET=${{ matrix.macos_target }}" >> "$GITHUB_ENV"
+      - uses: pypa/cibuildwheel@v4.4.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}
+          path: wheelhouse/*.whl
+
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run build --sdist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+
+  upload-testpypi:
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'testpypi'
+    needs: [wheels, sdist]
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/pyelmag
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  upload-pypi:
+    if: github.event_name == 'release' && github.event.action == 'published'
+    needs: [wheels, sdist]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/pyelmag
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1

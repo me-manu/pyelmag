@@ -1,0 +1,59 @@
+# Configuration for examples/run_simulation.py
+#
+#   python examples/run_simulation.py --config examples/run_config.yaml -i 0   # job 0
+#   python examples/run_simulation.py --config examples/run_config.yaml -i 1   # job 1, ...
+#   python examples/run_simulation.py --config examples/run_config.yaml --combine
+#
+# Keys are the long command-line options without "--" ("b-rms" and "b_rms"
+# both work). Values here take precedence over the command line, so do NOT
+# put the job number (-i) in this file. Section names are only for
+# readability. Units: energies eV, angles deg, field Gauss, lengths Mpc.
+
+files:
+  outdir: elmag_output/z0.14_B1e-15_cell   # folder for the job files and the combined file
+  name: casc                               # -> casc_job00000.fits, ..., casc_combined.fits
+  vary-field-seed: false                   # true: different B realisation per job
+
+simulation:
+  sim-mode: spectrum      # spectrum | bin-by-bin
+  n: 2000                 # spectrum: primaries per job
+  n-bins: 10              # bin-by-bin: injection bins between e-min and e-max
+  n-per-bin: 200          # bin-by-bin: primaries per bin and job
+  sampling: log-uniform   # bin-by-bin: log-uniform | center
+
+source:
+  z: 0.14
+  e-min: 1.0e11
+  e-max: 3.0e13           # also top of the rate tables
+  index: 1.8              # weights: dN/dE ~ E^-index exp(-E/e-cut) (re-weight later)
+  e-cut: 1.0e13
+  jet-opening: 6.0        # jet HALF-opening angle (Gaussian sigma and hard cut)
+  misalignment: 0.0       # viewing angle: jet axis vs. line of sight
+  jet-profile: gaussian   # gaussian | uniform
+
+propagation:
+  mode: 3d                # 3d | 1.5d
+  ebl: ebltable:dominguez # built-in name or ebltable:<model>
+
+magnetic_field:
+  bfield: cell            # turbulent | cell | uniform
+  b-rms: 1.0e-15
+  lc: 1.0
+  spectral-index: 1.6666667   # turbulent only
+  l-max: 5.0
+  l-min: 5.0e-4
+  n-modes: 200
+  helicity: 0.0
+  field-seed: null        # null: = seed (same field in all jobs unless vary-field-seed)
+
+accuracy:
+  ethr: 1.0e9
+  a-smp: 0.9
+  r-stop: 0.999
+  seed: 1000              # job i uses seed + i
+
+stored:
+  vectors: true           # arrival point/direction for EventList.transport
+  ev-emin: null           # null: = ethr
+  ev-thmax: 180.0
+  leptons: false

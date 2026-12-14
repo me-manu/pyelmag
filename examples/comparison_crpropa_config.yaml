@@ -1,0 +1,56 @@
+# Configuration for examples/example_cascade.py
+#
+#   python examples/example_cascade.py --config examples/example_config.yaml
+#
+# Keys are the long command-line options without the leading "--"
+# ("b-rms" and "b_rms" both work). Values here take precedence over the
+# command line; options not listed keep their command-line / default value.
+# The section names below are only for readability and are ignored.
+# Units: energies eV, angles deg, field Gauss, lengths Mpc.
+# Write numbers like 1e-15 or 1.0e-15 (both are accepted).
+
+source:
+  z: 0.14                 # source redshift
+  e-max: 5.0e13           # max. injected energy (top of the rate tables)
+  e-min: 1.0e11           # min. injected energy
+  index: 1.5              # dN/dE ~ E^-index ...
+  e-cut: 1.0e14           # ... * exp(-E/e-cut)
+  jet-opening: 5.0        # jet opening angle
+  misalignment: 0.0       # angle jet axis - line of sight
+  jet-profile: uniform # gaussian | uniform
+
+propagation:
+  mode: 3d                # 3d | 1.5d
+  ebl: franceschini # built-in name (dominguez, finke, gilmore, ...) or ebltable:<model>
+
+magnetic_field:
+  bfield: turbulent # turbulent | cell | uniform  (1.5d: always cells of size lc)
+  b-rms: 1.0e-16          # rms field strength (cell: |B| in every cell)
+  lc: 1.0                 # cell size (cell, 1.5d) / unit of l-max, l-min (turbulent)
+  # turbulent field only:
+  spectral-index: 1.6666667
+  l-max: 25.0              # L_max / L_c
+  l-min: 5.0e-4           # L_min / L_c
+  n-modes: 200
+  helicity: 0.0
+  field-seed: null        # null: field drawn from 'seed'
+
+accuracy:
+  ethr: 1.0e9             # tracking threshold
+  a-smp: 0.              # thinning, 0 = follow every secondary
+  n: 500                 # number of primaries
+  seed: 42
+  quick: false            # true: 300 primaries only
+
+output:
+  fits: comparison_evenst.fits   # "" to skip
+  vectors: true               # store arrival point/direction, exact transport
+  skip-bbb: false
+  bbb-dir: bbb_example
+
+standalone_comparison:
+  standalone: null            # path to the compiled ELMAG, e.g. elmag303/a.out
+  standalone-n: 100
+  standalone-dir: elmag_standalone_run
+  gam: 2.0
+  e-break: 1.0e12
