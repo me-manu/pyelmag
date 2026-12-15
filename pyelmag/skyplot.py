@@ -89,19 +89,33 @@ def sky_map(ev, source, frame: str = "icrs", width_deg: float = 10.0,
     Parameters
     ----------
     ev : EventList
-    source : SkyCoord, (lon, lat) in deg in `frame`, or a name (online lookup)
-    frame : 'icrs' (RA/Dec) or 'galactic'
-    width_deg, pixel_deg : map size and pixel size [deg]
-    projection : FITS projection code, e.g. 'TAN', 'CAR', 'AIT'
-    position_angle : orientation of +thx on the sky [deg, east of north]
-    energy_weighted : weight with E (energy-flux map, eV per primary)
-    per_sr : divide by the pixel solid angle (-> per sr)
-    **cuts : passed to EventList.cut: e_min, e_max [eV], theta_max [deg],
-        dt_max, dt_min [yr], photons_only
+        The events.
+    source : SkyCoord, tuple or str
+        Source position: a SkyCoord, ``(lon, lat)`` in deg in `frame`, or a
+        name (online lookup).
+    frame : str
+        ``'icrs'`` (RA/Dec) or ``'galactic'``.
+    width_deg, pixel_deg : float
+        Map size and pixel size [deg].
+    projection : str
+        FITS projection code, e.g. ``'TAN'``, ``'CAR'``, ``'AIT'``.
+    position_angle : float
+        Orientation of +thx on the sky [deg, east of north].
+    energy_weighted : bool
+        Weight with E (energy-flux map, eV per primary).
+    per_sr : bool
+        Divide by the pixel solid angle (map per sr).
+    **cuts
+        Passed to :meth:`EventList.cut`: e_min, e_max [eV], theta_max [deg],
+        dt_max, dt_min [yr], photons_only.
 
-    Returns (data, wcs): data[y, x] (numpy image order) per primary, and
-    the astropy WCS. Save as FITS with
-    ``fits.PrimaryHDU(data, header=wcs.to_header()).writeto("map.fits")``.
+    Returns
+    -------
+    data : numpy.ndarray
+        ``data[y, x]`` (numpy image order) per primary.
+    wcs : astropy.wcs.WCS
+        The map's WCS. Save as FITS with
+        ``fits.PrimaryHDU(data, header=wcs.to_header()).writeto("map.fits")``.
     """
     from astropy.wcs.utils import proj_plane_pixel_area
     center = source_coord(source, frame)
@@ -126,16 +140,22 @@ def plot_sky_map(ev, source, frame: str = "icrs", width_deg: float = 10.0,
                  **imshow_kwargs):
     """Plot the sky map with matplotlib on WCS axes (astropy.visualization.wcsaxes).
 
-    Parameters as for :func:`sky_map`; the event cuts are given as a dict,
-    e.g. cuts=dict(e_min=1e9, e_max=1e10, dt_max=10). All other keyword
-    arguments go to ax.imshow (e.g. cmap='magma', norm='log', vmin=, vmax=,
-    interpolation='nearest').
+    The map parameters are as for :func:`sky_map`; the event cuts are given
+    as a dict, e.g. ``cuts=dict(e_min=1e9, e_max=1e10, dt_max=10)``. All
+    other keyword arguments go to ``ax.imshow`` (e.g. ``cmap='magma'``,
+    ``norm='log'``, ``vmin``, ``vmax``, ``interpolation='nearest'``).
 
-    ax : existing WCSAxes with the same WCS, or None for a new figure
-    colorbar, mark_source, grid : add a colour bar / a cross at the source /
-        a coordinate grid
+    Parameters
+    ----------
+    ax : WCSAxes or None
+        Existing WCSAxes with the same WCS, or None for a new figure.
+    colorbar, mark_source, grid : bool
+        Add a colour bar / a cross at the source / a coordinate grid.
 
-    Returns (ax, im, data, wcs).
+    Returns
+    -------
+    ax, im, data, wcs
+        The axes, the image, the map and its WCS.
     """
     import matplotlib.pyplot as plt
     data, wcs = sky_map(ev, source, frame, width_deg, pixel_deg, projection,

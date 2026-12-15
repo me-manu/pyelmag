@@ -214,14 +214,16 @@ def combined_filename(outdir: str, name: str) -> str:
 def run_job(cfg: ElmagConfig, sim_mode: str, job: int, *, spectrum=None, n=None,
             e_min=None, e_max=None, bin_edges=None, n_per_bin=None,
             sampling="log-uniform", chunk=5000) -> EventList:
-    """Run one job and return its EventList with the run information in meta['run'].
+    """Run one job and return its EventList with the run information in ``meta['run']``.
 
-    sim_mode 'spectrum': n primaries log-uniform in [e_min, e_max], weighted
-        to dN/dE = spectrum(E).
-    sim_mode 'bin-by-bin': n_per_bin primaries in each injection bin
-        (bin_edges); the primaries table gets a column 'ibin'.
-        BinByBinResult.from_eventlist(ev) splits it into bins again.
-    The primary energies are drawn with numpy's generator seeded by cfg.seed.
+    * ``sim_mode='spectrum'``: n primaries log-uniform in [e_min, e_max],
+      weighted to dN/dE = spectrum(E).
+    * ``sim_mode='bin-by-bin'``: n_per_bin primaries in each injection bin
+      (bin_edges); the primaries table gets a column ``ibin``.
+      ``BinByBinResult.from_eventlist(ev)`` splits it into bins again.
+
+    The primary energies are drawn with numpy's generator seeded by
+    ``cfg.seed``.
     """
     t0 = time.time()
     sim = Elmag(cfg).setup()              # pushes cfg into Fortran, tabulates the rates

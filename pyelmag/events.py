@@ -138,16 +138,25 @@ class EventList:
 
     def cut(self, e_min=None, e_max=None, theta_max=None, dt_max=None,
             dt_min=None, photons_only=True) -> "EventList":
-        """Subset of events passing all given cuts (None = no cut):
+        """Subset of events passing all given cuts (None = no cut).
 
-        e_min, e_max : eV, keep e_min <= E < e_max
-        theta_max    : deg, keep sqrt(thx^2 + thy^2) <= theta_max
-        dt_max       : years, keep dt <= dt_max
-        dt_min       : years, keep dt > dt_min (strict); dt_min=0 keeps only
-                       cascade photons, because unscattered primaries have
-                       exactly dt = 0
-        photons_only : keep only icq == 0 (default True)
+        Parameters
+        ----------
+        e_min, e_max : float, optional
+            Energy range in eV: keep ``e_min <= E < e_max``.
+        theta_max : float, optional
+            Keep ``sqrt(thx**2 + thy**2) <= theta_max`` (deg).
+        dt_max : float, optional
+            Keep ``dt <= dt_max`` (years).
+        dt_min : float, optional
+            Keep ``dt > dt_min`` (years, strict). ``dt_min=0`` keeps only
+            cascade photons, because unscattered primaries have exactly
+            ``dt = 0``.
+        photons_only : bool
+            Keep only ``icq == 0`` (default True).
 
+        Notes
+        -----
         The primaries table is shared, so the normalisation is unchanged.
         """
         m = np.ones(len(self), bool)         # start with all events, AND each cut
@@ -296,9 +305,10 @@ class EventList:
         the great circle from R to the line of sight, Rodrigues formula).
 
         For each photon:
-            observed direction   d = Q v ; sky position = -d (angles thx, thy)
-            emission direction   e = Q p0
-            jet weight           f(angle(e, j)), j = (sin m, 0, cos m)
+
+        * observed direction ``d = Q v``; sky position ``-d`` (angles thx, thy)
+        * emission direction ``e = Q p0``
+        * jet weight ``f(angle(e, j))`` with ``j = (sin m, 0, cos m)``
 
         Because p0 only fixes the simulation frame, the misalignment m, the
         opening angle and the jet profile can be chosen here, after the run.
@@ -307,18 +317,27 @@ class EventList:
         If the simulation used the Gaussian profile, that weight is divided
         out first.
 
+        Needs ``Output(store_vectors=True)``.
+
         Parameters
         ----------
-        misalignment, opening : deg; default: the values of the simulation
-        profile : 'gaussian' or 'uniform'; default: the simulation's
-        hard_cut : zero weight if angle(e, j) > opening (as ELMAG does)
-        random_azimuth : additionally rotate every event by a random angle
-            about the line of sight (the remaining freedom of Q). This makes
-            the estimate independent of the assumption that the cascade is
-            axially symmetric around p0; it adds noise.
+        misalignment, opening : float, optional
+            In deg; default: the values of the simulation.
+        profile : str, optional
+            ``'gaussian'`` or ``'uniform'``; default: the simulation's.
+        hard_cut : bool
+            Zero weight if ``angle(e, j) > opening`` (as ELMAG does).
+        random_azimuth : bool
+            Additionally rotate every event by a random angle about the line
+            of sight (the remaining freedom of Q). This makes the estimate
+            independent of the assumption that the cascade is axially
+            symmetric around p0; it adds noise.
 
-        Needs Output(store_vectors=True). Returns a new EventList with thx,
-        thy, thjet and w replaced; photons without vectors are dropped.
+        Returns
+        -------
+        EventList
+            A new event list with thx, thy, thjet and w replaced; photons
+            without vectors are dropped.
         """
         if not set(VECTOR_COLUMNS) <= set(self.extra):
             raise ValueError("simulate with Output(store_vectors=True) (3D only)")

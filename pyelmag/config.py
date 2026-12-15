@@ -40,27 +40,39 @@ DEFAULT_TABLEDIR = os.environ.get(
 class BField:
     """Intergalactic magnetic field (formerly ``input_b``).
 
-    model : 'uniform' (along x), 'turbulent', 'grid', or 'cell'
-        ('cell' is a pyelmag addition, b_model=4: cubes of side l_c, each with
-        a uniform field of strength b_rms and an isotropically random
-        direction. In 1.5D mode the model is ignored; 1.5D is always a cell
-        model with cell size l_c.)
-    b_rms : rms field strength in Gauss. Use > 0 (e.g. 1e-20) instead of 0.
-        For 'cell', |B| = b_rms in every cell.
-    l_c : "correlation length" L_c in Mpc. 'cell' and 1.5D: the cell size.
-        In 3D turbulent mode it only sets the unit for l_max/l_min and the
-        ODE step sizes; the *effective* coherence length follows from l_max,
-        l_min and spectral_index (see docs/03_physics_and_parameters.md).
-    spectral_index : gamma in the per-mode amplitude ~ k^(-gamma/2)
-    l_max_over_lc, l_min_over_lc : largest / smallest turbulent scale in units of l_c
-    n_modes : number of (log-spaced) Fourier modes
-    helicity : |h| <= 1
-    grid : for model='grid': tuple (x, y, z, B) with x,y,z in cm (1D, increasing)
-        and B with shape (nx, ny, nz, 3) in Gauss
-    cell_offset : for model='cell': shift of the cell grid in units of l_c,
-        3 numbers in [0, 1). None: drawn from the field seed, so the source is
+    Parameters
+    ----------
+    model : str
+        ``'uniform'`` (along x), ``'turbulent'``, ``'grid'`` or ``'cell'``.
+        ``'cell'`` is a pyelmag addition (``b_model=4``): cubes of side
+        `l_c`, each with a uniform field of strength `b_rms` and an
+        isotropically random direction. In 1.5D mode the model is ignored;
+        1.5D is always a cell model with cell size `l_c`.
+    b_rms : float
+        rms field strength in Gauss. Use a value > 0 (e.g. 1e-20) instead
+        of 0. For ``'cell'``, ``|B| = b_rms`` in every cell.
+    l_c : float
+        "Correlation length" L_c in Mpc. For ``'cell'`` and 1.5D: the cell
+        size. In 3D turbulent mode it only sets the unit for `l_max_over_lc`,
+        `l_min_over_lc` and the ODE step sizes; the *effective* coherence
+        length follows from these and `spectral_index` (see
+        docs/03_physics_and_parameters.md).
+    spectral_index : float
+        gamma in the per-mode amplitude ~ k^(-gamma/2).
+    l_max_over_lc, l_min_over_lc : float
+        Largest / smallest turbulent scale in units of `l_c`.
+    n_modes : int
+        Number of (log-spaced) Fourier modes.
+    helicity : float
+        Helicity h, ``abs(h) <= 1``.
+    grid : tuple or None
+        For ``model='grid'``: ``(x, y, z, B)`` with x, y, z in cm (1D,
+        increasing) and B with shape (nx, ny, nz, 3) in Gauss.
+    cell_offset : sequence of 3 float or None
+        For ``model='cell'``: shift of the cell grid in units of `l_c`, three
+        numbers in [0, 1). None: drawn from the field seed, so the source is
         not at a cell corner. The cell directions are drawn from the field
-        seed (ElmagConfig.field_seed, default seed).
+        seed (``ElmagConfig.field_seed``, default: ``seed``).
     """
     model: str = "turbulent"
     b_rms: float = 1e-15
@@ -82,13 +94,18 @@ class BField:
 class Jet:
     """Source geometry (lines 10-11 of ``input_src``).
 
-    opening : jet HALF-opening angle th_jet in degree, axis to edge (full
-        aperture = 2*opening). It is the Gaussian sigma of the jet
-        weight AND a hard cut on the emission angle.
-    misalignment : viewing angle th_jetx between jet axis and line of sight
-        in degree (axis tilted towards +x, i.e. towards positive thx)
-    profile : 'gaussian' (ELMAG default) or 'uniform'. Use 'uniform' together
-        with a large opening angle if you want to re-weight the jet profile
+    Parameters
+    ----------
+    opening : float
+        Jet **half**-opening angle th_jet in degree, axis to edge (full
+        aperture = 2 * opening). It is the Gaussian sigma of the jet weight
+        *and* a hard cut on the emission angle.
+    misalignment : float
+        Viewing angle th_jetx between jet axis and line of sight in degree
+        (axis tilted towards +x, i.e. towards positive thx).
+    profile : str
+        ``'gaussian'`` (ELMAG default) or ``'uniform'``. Use ``'uniform'``
+        together with a large opening angle to re-weight the jet profile
         afterwards with :meth:`EventList.reweight_jet`.
     """
     opening: float = 6.0
@@ -100,22 +117,30 @@ class Jet:
 class Accuracy:
     """Numerical / resolution parameters (hard-coded in the original code).
 
-    ethr : energy threshold in eV below which particles are no longer tracked
+    Parameters
+    ----------
+    ethr : float
+        Energy threshold in eV below which particles are no longer tracked
         (original: 1e6). Strong effect on run time and memory.
-    a_smp : weighted (thinning) sampling, 0 = none (every secondary followed),
-        1 = maximal thinning. Original: 0.9
-    dz_max : maximal redshift step of a single tracking step (original 0.05)
-    ode_eps : relative accuracy of the Runge-Kutta integrator (3D)
-    ode_h1_frac, ode_hmin_frac : first / minimal RK step in units of l_c
-    r_stop : tracking ends when a particle's distance from the source reaches
-        r_stop * (light-travel distance); photons are then extrapolated
-        exactly onto the observer sphere, e+- are not followed further
-        (original: 0.999, see docs/03 "End of tracking")
-    fix_boundary_step : True (default): a step that ends at the observer
-        sphere never triggers an interaction. False: original ELMAG
-        behaviour, in which 3D photons with a delay above
-        (1 - r_stop) * light-travel time are forced to interact near the
-        observer (docs/06, item 18).
+    a_smp : float
+        Weighted (thinning) sampling: 0 = none (every secondary followed),
+        1 = maximal thinning. Original: 0.9.
+    dz_max : float
+        Maximal redshift step of a single tracking step (original: 0.05).
+    ode_eps : float
+        Relative accuracy of the Runge-Kutta integrator (3D).
+    ode_h1_frac, ode_hmin_frac : float
+        First / minimal Runge-Kutta step in units of `l_c`.
+    r_stop : float
+        Tracking ends when a particle's distance from the source reaches
+        ``r_stop`` times the light-travel distance; photons are then
+        extrapolated exactly onto the observer sphere, e+- are not followed
+        further (original: 0.999, see docs/03 "End of tracking").
+    fix_boundary_step : bool
+        True (default): a step that ends at the observer sphere never
+        triggers an interaction. False: original ELMAG behaviour, in which 3D
+        photons with a delay above ``(1 - r_stop)`` times the light-travel
+        time are forced to interact near the observer (docs/06, item 18).
     """
     ethr: float = 1e8
     a_smp: float = 0.9
@@ -131,8 +156,20 @@ class Accuracy:
 class Plasma:
     """Plasma-instability energy losses of the pair beam (``input_pls``).
 
-    model : 'N' none, 'A' Broderick+12, 'B' Miniati & Elyiv 13,
-            'C' Schlickeiser+12/13, 'D' Sironi & Giannios 14, 'E' Vafin+19
+    Parameters
+    ----------
+    model : str
+        ``'N'`` none, ``'A'`` Broderick+12, ``'B'`` Miniati & Elyiv 13,
+        ``'C'`` Schlickeiser+12/13, ``'D'`` Sironi & Giannios 14,
+        ``'E'`` Vafin+19.
+    t_igm : float
+        IGM temperature in K.
+    n_igm : float
+        IGM density in cm^-3.
+    luminosity : float
+        Isotropic-equivalent source luminosity in erg/s.
+    scale : float
+        Rescaling factor of the plasma losses.
     """
     model: str = "N"
     t_igm: float = 1e4        # K
@@ -145,19 +182,29 @@ class Plasma:
 class Output:
     """What is recorded.
 
-    store_events : keep every particle reaching the observer (unbinned)
-    store_leptons : also keep e+- reaching the observer
-    ev_emin, ev_thmax : only keep events with E >= ev_emin (eV) and
-        theta <= ev_thmax (deg) -- the main memory knobs
-    ev_max : hard limit on the number of events kept in Fortran memory per
-        run chunk (the python side empties the buffer after each chunk)
-    store_vectors : also store, for 3D photons, the arrival point and
-        arrival direction on the observer sphere (unit vectors in the
-        simulation frame, 6 extra columns). Needed for
-        EventList.transport (exact rotation onto the line of sight).
-    fill_hist : fill the original ELMAG histograms (cheap)
-    fill_skymap : fill the original ELMAG sky maps (expensive)
-    psf_tophat, skymap_* , t_bins : as lines 4-14 of input_oth
+    Parameters
+    ----------
+    store_events : bool
+        Keep every particle reaching the observer (unbinned).
+    store_leptons : bool
+        Also keep e+- reaching the observer.
+    store_vectors : bool
+        Also store, for 3D photons, the arrival point and arrival direction
+        on the observer sphere (unit vectors in the simulation frame, 6 extra
+        columns). Needed for :meth:`EventList.transport` (exact rotation
+        onto the line of sight).
+    ev_emin, ev_thmax : float
+        Only keep events with E >= `ev_emin` (eV) and theta <= `ev_thmax`
+        (deg). These are the main memory knobs.
+    ev_max : int
+        Hard limit on the number of events kept in Fortran memory per run
+        chunk (the Python side empties the buffer after each chunk).
+    fill_hist : bool
+        Fill the original ELMAG histograms (cheap).
+    fill_skymap : bool
+        Fill the original ELMAG sky maps (expensive).
+    psf_tophat, skymap_nx, skymap_ny, skymap_bins_per_deg, skymap_shiftx, t_bins
+        As lines 4-14 of ``input_oth``.
     """
     store_events: bool = True
     store_leptons: bool = False
@@ -179,10 +226,17 @@ class Output:
 class EBLTable:
     """A user EBL table passed to ELMAG as EBL_model 7.
 
-    eps : photon energies in eV (any order; sorted internally)
-    z : redshifts (increasing, >= 3 values)
-    dnde : COMOVING photon density dn/deps in cm^-3 eV^-1, shape (len(eps), len(z))
-    name : label only
+    Parameters
+    ----------
+    eps : numpy.ndarray
+        Photon energies in eV (any order; sorted internally).
+    z : numpy.ndarray
+        Redshifts (increasing, at least 3 values).
+    dnde : numpy.ndarray
+        **Comoving** photon density dn/deps in cm^-3 eV^-1, shape
+        ``(len(eps), len(z))``.
+    name : str
+        Label only.
     """
     eps: np.ndarray
     z: np.ndarray
@@ -194,16 +248,25 @@ class EBLTable:
 class ElmagConfig:
     """Complete configuration of one ELMAG set-up.
 
-    z_source : source redshift (z_dist = 1 in ELMAG)
-    e_max : maximal energy in eV. The interaction-rate tables are computed
-        up to e_max, so ALL injected energies must be <= e_max.
-    ebl : name of a built-in model (see BUILTIN_EBL), its integer id, or an
-        :class:`EBLTable` (e.g. from :func:`pyelmag.ebl.from_ebltable`)
-    ebl_rescale : multiplicative rescaling of the EBL density (ir_rescale)
-    three_dim : 3D propagation (True) or the 1.5D small-angle mode of Elmag 2
-    seed : seed for the cascade random numbers
-    field_seed : seed used to draw the turbulent field (defaults to seed);
-        keep it fixed to use the *same* B-field realisation in all runs
+    Parameters
+    ----------
+    z_source : float
+        Source redshift (``z_dist = 1`` in ELMAG).
+    e_max : float
+        Maximal energy in eV. The interaction-rate tables are computed up to
+        `e_max`, so **all** injected energies must be <= `e_max`.
+    ebl : str, int or EBLTable
+        Name of a built-in model (see ``BUILTIN_EBL``), its integer id, or an
+        :class:`EBLTable` (e.g. from :func:`pyelmag.ebl.from_ebltable`).
+    ebl_rescale : float
+        Multiplicative rescaling of the EBL density (``ir_rescale``).
+    three_dim : bool
+        3D propagation (True) or the 1.5D small-angle mode of ELMAG 2.
+    seed : int
+        Seed for the cascade random numbers.
+    field_seed : int or None
+        Seed used to draw the turbulent field (default: `seed`). Keep it
+        fixed to use the *same* B-field realisation in all runs.
     """
     z_source: float = 0.1
     e_max: float = 1e14

@@ -298,12 +298,17 @@ class Elmag:
 
     # ------------------------------------------------- original ELMAG output
     def histograms(self) -> dict:
-        """The original ELMAG 1D histograms, normalised like user_output.
+        """The original ELMAG 1D histograms, normalised like ``user_output``.
 
         All spectra are E^2 dN/dE [eV] per injected primary (weights included)
-        on 80 log bins between ethr and e_max.
-        keys: E, spec_gamma, spec_lepton, gamma_in_psf, gamma_out_psf,
-              spec_t (shape (80, 7): time-delay decades dt<10 yr, 10-100, ...)
+        on 80 log bins between ``ethr`` and ``e_max``.
+
+        Returns
+        -------
+        dict
+            Keys ``E``, ``spec_gamma``, ``spec_lepton``, ``gamma_in_psf``,
+            ``gamma_out_psf`` and ``spec_t`` (shape (80, 7): time-delay
+            decades dt < 10 yr, 10-100 yr, ...).
         """
         self._check()
         ur, cfg = _core.user_result, self.config

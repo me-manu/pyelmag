@@ -58,10 +58,27 @@ class BinByBinResult:
     def observed_spectrum(self, spectrum, e_obs_edges, exact=True, **cuts):
         """Observed dN/dE for injected dN/dE = spectrum(E) (same units as spectrum).
 
-        e_obs_edges : Bins or array of observed-energy edges [eV]
-        cuts : as for EventList.spectrum (theta_max, dt_max, e_min, e_max,
-            photons_only)
-        returns (bins, dnde_obs), bins being the observed-energy Bins
+        Parameters
+        ----------
+        spectrum : callable
+            Injected dN/dE as a function of E [eV].
+        e_obs_edges : Bins or array_like
+            Observed-energy bin edges [eV].
+        exact : bool
+            True (default, only for log-uniform sampling): re-weight every
+            event to `spectrum`. False: fold the response matrix with the
+            number of injected photons per bin (integral of `spectrum` over
+            each injection bin).
+        **cuts
+            As for :meth:`EventList.spectrum` (theta_max, dt_max, e_min,
+            e_max, photons_only).
+
+        Returns
+        -------
+        bins : Bins
+            The observed-energy bins.
+        dnde_obs : numpy.ndarray
+            Observed dN/dE.
         """
         ob = as_bins(e_obs_edges)
         if exact and self.sampling == "log-uniform":
