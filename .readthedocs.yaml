@@ -8,7 +8,7 @@ build:
 
 sphinx:
   configuration: docs/conf.py
-  fail_on_warning: false
+  fail_on_warning: true
 
 # the package is not installed: conf.py puts the repository on sys.path and
 # mocks the Fortran extension, so no compiler is needed

@@ -13,13 +13,15 @@ configuration into a run directory, links the tables, runs the program and
 reads its Output/ files.
 
 For *identical* numbers (same random sequence) the pyelmag run must use
-    * Elmag.run_source (the Fortran sampler initial_particle) with the
-      same Source,
-    * seed = 15321 and field_seed = None (the standalone code seeds once and
-      draws the turbulent field from the same stream),
-    * the standalone's hard-coded numerics: ethr = 1e6 eV, a_smp = 0.9,
-      dz_max, ODE settings at their defaults, Gaussian jet profile,
-    * a built-in EBL model and b_model 1, 2 or 3 (no ebltable, no 'cell').
+
+* ``Elmag.run_source`` (the Fortran sampler ``initial_particle``) with the
+  same Source,
+* ``seed = 15321`` and ``field_seed = None`` (the standalone code seeds once
+  and draws the turbulent field from the same stream),
+* the standalone's hard-coded numerics: ``ethr = 1e6`` eV, ``a_smp = 0.9``,
+  ``dz_max``, ODE settings at their defaults, Gaussian jet profile,
+* a built-in EBL model and b_model 1, 2 or 3 (no ebltable, no ``'cell'``).
+
 :func:`check_compatible` lists every difference.
 """
 from __future__ import annotations
